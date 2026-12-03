@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "header": { "name": "Header", "settings": { "menu": { "label": "Menu" }, "sticky": { "label": "Sticky header" } } },
+    "hero": { "name": "Hero", "settings": { "image": { "label": "Image" }, "heading": { "label": "Heading" } } },
+    "featured": { "name": "Featured products", "settings": { "title": { "label": "Title" } } },
+    "footer": { "name": "Footer" }
+  }
+}

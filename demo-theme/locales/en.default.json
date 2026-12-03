@@ -1,0 +1,6 @@
+{
+  "general": { "cart": "Cart" },
+  "customer": { "log_in": "Log in", "account": "Account" },
+  "products": { "sale": "Sale" },
+  "sections": { "hero": {} }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "theme-xray",
+  "version": "0.1.0",
+  "description": "A free, private health check for Shopify themes. Drop in a theme zip and get a plain-English report.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "cli": "node cli/theme-xray.mjs",
+    "prepare": "vite build --ssr src/cli.ts"
+  },
+  "keywords": [
+    "shopify",
+    "shopify-theme",
+    "liquid",
+    "theme-check",
+    "accessibility",
+    "translations"
+  ],
+  "author": "Keith Pillay",
+  "license": "MIT",
+  "dependencies": {
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "bin": {
+    "theme-xray": "./cli/theme-xray.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keithmpillay4-star/theme-xray.git"
+  },
+  "homepage": "https://keithmpillay4-star.github.io/theme-xray/"
+}

@@ -1,0 +1,20 @@
+<section class="featured">
+  <h2>{{ section.settings.title }}</h2>
+  <ul class="grid">
+    {%- for product in section.settings.collection.products limit: 4 -%}
+      <li>{% render 'product-card', product: product, show_vendor: section.settings.show_vendor or settings.show_vendor %}</li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured.name",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.featured.settings.title.label", "default": "Bestsellers" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.settings.collection.label" },
+    { "type": "checkbox", "id": "show_vendor", "label": "t:sections.featured.settings.show_vendor.label" }
+  ],
+  "presets": [{ "name": "t:sections.featured.name" }]
+}
+{% endschema %}

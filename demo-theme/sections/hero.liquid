@@ -1,0 +1,22 @@
+<section class="hero">
+  {%- if section.settings.image -%}
+    <img src="{{ section.settings.image | image_url: width: 1600 }}" width="1600" height="900" class="hero__image">
+  {%- endif -%}
+  <h1>{{ section.settings.heading }}</h1>
+  {%- if section.settings.show_button && section.settings.button_link != blank -%}
+    <a href="{{ section.settings.button_link }}" class="button">{{ 'sections.hero.shop_now' | t }}</a>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.hero.settings.image.label" },
+    { "type": "text", "id": "heading", "label": "t:sections.hero.settings.heading.label", "default": "Made for slow mornings" },
+    { "type": "checkbox", "id": "show_button", "default": true },
+    { "type": "url", "id": "button_link", "label": "t:sections.hero.settings.button_link.label" }
+  ],
+  "presets": [{ "name": "t:sections.hero.name" }]
+}
+{% endschema %}

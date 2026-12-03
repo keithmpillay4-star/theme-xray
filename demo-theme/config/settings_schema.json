@@ -1,0 +1,6 @@
+[
+  { "name": "theme_info", "theme_name": "Dusk", "theme_version": "1.0.0", "theme_author": "Theme X-ray demo" },
+  { "name": "t:settings_schema.products.name", "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "t:settings_schema.products.show_vendor.label" }
+  ] }
+]

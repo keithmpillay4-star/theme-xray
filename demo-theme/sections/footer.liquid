@@ -1,0 +1,16 @@
+<footer class="footer">
+  <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  <a href="https://instagram.com/{{ section.settings.instagram }}" class="footer__social">
+    <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="5"/></svg>
+  </a>
+  <div tabindex="1" class="footer__newsletter">{{ 'newsletter.label' | t }}</div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "settings": [
+    { "type": "text", "id": "instagram", "label": "t:sections.footer.settings.instagram.label" }
+  ]
+}
+{% endschema %}

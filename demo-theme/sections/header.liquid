@@ -1,0 +1,24 @@
+<header class="header">
+  <a href="{{ routes.root_url }}" class="header__logo">{{ shop.name }}</a>
+  <button class="header__menu-toggle" aria-controls="MenuDrawer" aria-expanded="false">
+    {% render 'icon-menu' %}
+  </button>
+  <nav id="HeaderMenu">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {%- endfor -%}
+  </nav>
+  <a href="{{ routes.account_login_url }}">{{ 'customer.log_in' | t }}</a>
+  <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} ({{ cart.item_count }})</a>
+</header>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "t:sections.header.settings.menu.label", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky", "label": "t:sections.header.settings.sticky.label", "default": true },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky on mobile", "default": false }
+  ]
+}
+{% endschema %}

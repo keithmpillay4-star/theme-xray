@@ -1,0 +1,7 @@
+<a href="{{ product.url }}" class="card">
+  <img src="{{ product.featured_image | image_url: width: 600 }}" loading="lazy">
+  <h3>{{ product.title }}</h3>
+  {%- if show_vendor -%}<p>{{ product.vendor }}</p>{%- endif -%}
+  <p>{{ product.price | money }}</p>
+  {% render 'price-badge', product: product, label: 'products.sale' | t %}
+</a>
