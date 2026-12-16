@@ -1,5 +1,7 @@
 # Theme X-ray
 
+[![CI](https://github.com/keithmpillay4-star/theme-xray/actions/workflows/ci.yml/badge.svg)](https://github.com/keithmpillay4-star/theme-xray/actions/workflows/ci.yml)
+
 **A free, private health check for Shopify themes.** Drop in a theme zip and get a plain-English report in seconds: Shopify deprecations, missing translations, theme editor problems, accessibility gaps and dead code. Where it can, it writes the fix for you.
 
 **[Try it in your browser →](https://keithmpillay4-star.github.io/theme-xray/)** · [Demo report](https://keithmpillay4-star.github.io/theme-xray/#demo)
