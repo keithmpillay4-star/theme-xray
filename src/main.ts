@@ -233,7 +233,7 @@ function showReport(report: Report) {
   state.severities = new Set(SEVERITY_ORDER);
   state.query = '';
   renderReport();
-  document.getElementById('main')?.focus();
+  document.getElementById('main')?.focus({ preventScroll: true });
   announce(`Scan complete. Score ${report.score} out of 100, ${report.findings.length} findings.`);
 }
 
@@ -378,7 +378,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 function countUp(el: HTMLElement, to: number) {
   const start = performance.now();
   const step = (t: number) => {
-    const p = Math.min(1, (t - start) / 900);
+    const p = Math.min(1, Math.max(0, (t - start) / 900));
     el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
     if (p < 1) requestAnimationFrame(step);
   };

@@ -29,6 +29,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 #app { display: flex; flex-direction: column; min-height: 100vh; }
+main:focus { outline: none; }
 main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 0 28px; outline: none; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
