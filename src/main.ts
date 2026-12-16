@@ -28,7 +28,7 @@ const SEV_LABEL: Record<Severity, string> = { critical: 'Critical', warning: 'Wa
 const CHIP_LABEL: Record<Severity, string> = { critical: 'Critical', warning: 'Warnings', info: 'Notes' };
 
 const ICONS = {
-  logo: `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><path d="M20 14h24l-4 8H24z" fill="url(#lg)"/><rect x="18" y="24" width="28" height="26" rx="5" fill="none" stroke="url(#lg)" stroke-width="3.5"/><path d="M24 37h4l3-6 4 12 3-6h3" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  logo: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 13h2.5l2-5 2.5 8 1.5-3H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
   github: `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
   upload: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   lock: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
@@ -96,22 +96,20 @@ function shell(inner: string) {
 function renderHome(error?: string) {
   app.innerHTML = shell(`
   <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Free · open source · runs in your browser</p>
-    <h1>See what’s wrong inside your <span class="grad">Shopify theme</span>.</h1>
-    <p class="lede">Drop in a theme zip and get a plain-English health report in seconds: Shopify deprecations, missing translations, theme editor problems, accessibility gaps and dead code. With one-click fixes where it can.</p>
+    <p class="eyebrow">Free · open source · runs in your browser</p>
+    <h1>A health check for your Shopify theme.</h1>
+    <p class="lede">Drop in a theme zip and get a plain-English report: Shopify deprecations, missing translations, theme editor problems, accessibility gaps and dead code. Missing translations come with ready-made fix files.</p>
 
     <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a theme zip file to scan" aria-describedby="drop-hint">
       <input type="file" id="file" accept=".zip,application/zip" class="sr-only" tabindex="-1" aria-hidden="true" />
-      <div class="drop__icon">${ICONS.upload}</div>
       <p class="drop__title">Drop your theme <code>.zip</code> here</p>
-      <p class="drop__hint" id="drop-hint">or <span class="link">choose a file</span> · works with Shopify admin downloads and GitHub zips</p>
+      <p class="drop__hint" id="drop-hint">or <span class="link">choose a file</span>. Works with Shopify admin downloads and GitHub zips.</p>
       ${error ? `<p class="drop__error" role="alert">${esc(error)}</p>` : ''}
     </div>
 
     <div class="hero__actions">
       <button class="btn btn--ghost" id="demo">Try it with a demo theme</button>
-      <span class="privacy">${ICONS.lock} Your theme never leaves your computer</span>
+      <span class="privacy">Your theme is read in your browser and never uploaded.</span>
     </div>
   </section>
 
@@ -191,7 +189,7 @@ function renderLoading(name: string) {
   app.innerHTML = shell(`
   <section class="scanning" aria-busy="true">
     <div class="scanner" aria-hidden="true"><div class="scanner__beam"></div>${ICONS.logo}</div>
-    <h1 class="scanning__title">Scanning <span class="grad">${esc(name)}</span>…</h1>
+    <h1 class="scanning__title">Scanning ${esc(name)}…</h1>
     <p class="lede">Reading Liquid, schemas and locale files locally in your browser.</p>
   </section>`);
   announce(`Scanning ${name}`);
